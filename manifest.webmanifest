@@ -1,0 +1,13 @@
+{
+  "name": "SPACE · 我的小宇宙",
+  "short_name": "SPACE",
+  "description": "可爱粉色系的个人生活工作学习空间",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fff5f8",
+  "theme_color": "#ff8fab",
+  "orientation": "any",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#ff8fab" />
+<title>SPACE · 我的小宇宙</title>
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="icon.svg" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 加载动画（IndexedDB 初始化期间显示） -->
+  <div id="loadingScreen" class="loading-screen">
+    <div class="loading-ico">🌸</div>
+    <div class="loading-text">正在打开你的小宇宙…</div>
+  </div>
+
+  <!-- 侧栏 -->
+  <aside class="sidebar" id="sidebar">
+    <div class="side-head">
+      <div class="side-logo">🌸</div>
+      <div class="side-title">SPACE</div>
+      <div class="side-sub">我的小宇宙</div>
+    </div>
+    <nav class="side-nav" id="navList"></nav>
+    <div class="side-foot">
+      <button class="side-btn" id="themeToggle">🌙</button>
+      <button class="side-btn" id="settingsBtn">⚙️</button>
+      <button class="side-btn" id="exportBtn">⬇️</button>
+      <button class="side-btn" id="importBtn">⬆️</button>
+      <input type="file" id="importFile" accept="application/json" hidden />
+    </div>
+  </aside>
+  <div class="sidebar-mask" id="sidebarMask"></div>
+
+  <!-- 主区 -->
+  <div class="main">
+    <header class="topbar">
+      <button class="hamburger" id="hamburger" aria-label="菜单">☰</button>
+      <div class="topbar-title" id="topbarTitle">首页</div>
+      <div class="topbar-right">
+        <span class="loc-pill" id="locPill">📍 定位中</span>
+      </div>
+    </header>
+    <main class="view" id="view"></main>
+  </div>
+
+  <!-- 浮动新增 -->
+  <button class="fab" id="fab" hidden>＋</button>
+
+  <!-- 通用弹窗 -->
+  <div class="modal-mask" id="modalMask" hidden>
+    <div class="modal" id="modalBox">
+      <div class="modal-head">
+        <span id="modalTitle">标题</span>
+        <button class="modal-x" id="modalX">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <!-- toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/sync.js"></script>
+  <script src="js/widgets.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      await App.init();
+      document.getElementById('loadingScreen').classList.add('hidden');
+    });
+    // 页面关闭/切换时刷新保存，防止 IndexedDB 事务未完成
+    window.addEventListener('pagehide', () => {
+      if (window.Store && Store.state) Store.save();
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden' && window.Store && Store.state) Store.save();
+    });
+  </script>
+</body>
+</html>
